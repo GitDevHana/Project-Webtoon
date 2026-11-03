@@ -92,5 +92,6 @@ def main():
     prefix=doc["episode"]+("_layout_draft" if args.draft else "")
     (p.parent/(prefix+"_edit.wtedit.json")).write_text(json.dumps(doc,ensure_ascii=False,indent=2),encoding="utf-8")
     (p.parent/(prefix+"_scroll.html")).write_text(result.stdout,encoding="utf-8")
+    # Production upload companion generation is excluded from this public excerpt.
     print("Saved editable composition:",prefix)
 if __name__=="__main__":main()

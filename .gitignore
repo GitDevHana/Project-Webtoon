@@ -30,3 +30,17 @@ archive/
 generated_images/
 publishing/
 private/
+# Production prompts and local editor work never belong in this snapshot.
+AGENTS.md
+PROMPT.md
+01_STORY.md
+02_DIRECTING.md
+03_ART_LETTERING.md
+04_HTML_QA.md
+05_QUICK_POLISH.md
+HANDOFF.md
+editor/saves/
+editor/handoff/
+editor/cache/
+editor/review/
+!editor/index.html

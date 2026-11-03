@@ -6,7 +6,7 @@
 
 편집기 폴더에서 `python server.py --open`을 실행합니다. 기본 주소는 `http://127.0.0.1:8765/`이며 `--port`로 포트를 변경할 수 있습니다. 서버는 loopback에만 연결됩니다. Python 표준 라이브러리를 사용합니다.
 
-`importer.py`의 프로젝트 루트는 편집기 폴더의 상위 폴더입니다. 회차 가져오기는 프로젝트 회차 파일과 현재 `episodes/EP03/review/cdp.py`·Windows Chrome에 의존합니다. 이 보조 코드는 코드 저장소에 포함되지 않습니다. 일반 파일 불러오기와 구분하세요.
+`importer.py`의 프로젝트 루트는 편집기 폴더의 상위 폴더입니다. 회차 가져오기는 프로젝트 회차 파일에 의존합니다. 내장 편집 JSON을 우선 사용하며 기존 프로젝트 SVG·HTML 형식은 Python으로 해석합니다. 실제 회차 자료는 공개 저장소에 포함되지 않습니다.
 
 ## 엔드포인트
 
@@ -14,7 +14,7 @@
 | --- | --- |
 | GET `/api/health` | 서버 상태·문서 스키마·프로젝트 루트 |
 | GET `/api/episodes` | 실제 manifest로부터 회차 목록 구성 |
-| GET `/api/episodes/EPXX` | 회차를 편집 문서로 가져오기. 최초 가져오기는 Chrome 사용 |
+| GET `/api/episodes/EPXX` | 내장 편집 문서 또는 프로젝트 SVG·HTML을 편집 문서로 가져오기 |
 | GET `/api/context` | 프로젝트의 존재하는 AGENTS.md·PROMPT.md·공통 설정 연결 |
 | GET `/api/saves` | 서버 저장본 목록 |
 | GET `/api/saves/<파일명>` | 저장한 편집 문서 |

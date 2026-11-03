@@ -19,7 +19,8 @@ class BackendTests(unittest.TestCase):
   req=urllib.request.Request(self.url+path,data=json.dumps(data).encode() if data else None,headers={'Content-Type':'application/json'})
   with urllib.request.urlopen(req) as r:return json.load(r)
  def test_catalog(self):
-  v=self.request('/api/episodes');self.assertEqual([x['id'] for x in v['episodes']],['EP01','EP02','EP03','EP04'])
+  v=self.request('/api/episodes');self.assertEqual([x['id'] for x in v['episodes']],['EP01','EP02','EP03','EP04','EP05','EP06'])
+  self.assertTrue(all(x['available'] for x in v['episodes']))
  def test_episode_imports(self):
   for ep,count in [('EP01',60),('EP02',58),('EP03',63),('EP04',60)]:
    d=self.request('/api/episodes/'+ep)
@@ -34,7 +35,18 @@ class BackendTests(unittest.TestCase):
      if layer['type']=='image':self.assertTrue(d['assets'][layer['assetId']]['src'].startswith('data:image/'))
    if ep=='EP01':
     self.assertTrue(d['bakedText'])
-    self.assertEqual(len(d['assets']),sum(1 for p in d['panels'] for l in p['layers'] if l['type']=='image'))
+    self.assertEqual(len(d['assets']),4)
+    self.assertTrue(all(l.get('crop') for p in d['panels'] for l in p['layers'] if l['type']=='image'))
+ def test_scroll_episode_imports(self):
+  for ep,count,balloons,texts in [('EP05',64,33,18),('EP06',60,41,16)]:
+   d=self.request('/api/episodes/'+ep)
+   self.assertEqual(len(d['panels']),count)
+   self.assertEqual(len(d['assets']),count)
+   layers=[l for p in d['panels'] for l in p['layers']]
+   self.assertEqual(sum(l['type']=='image' for l in layers),count)
+   self.assertEqual(sum(l['type']=='balloon' for l in layers),balloons)
+   self.assertEqual(sum(l['type']=='text' for l in layers),texts)
+   self.assertTrue(all(p['layers'] and p['height']>0 for p in d['panels']))
  def test_paths(self):
   for path in ['/../PROMPT.md','/%2e%2e/PROMPT.md','/project/episodes/../../PROMPT.md','/project/source/private.txt','/project/episodes/%2e%2e/%2e%2e/PROMPT.md','/cache/chrome_import/Preferences','/project/episodes/..%5c..%5cPROMPT.md']:
    with self.assertRaises(urllib.error.HTTPError) as ctx:self.request(path)
